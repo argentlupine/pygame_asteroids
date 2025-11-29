@@ -43,10 +43,15 @@ def main():
         updatable.update(dt=dt)
         player.cooldown_timer -= dt
         for block in asteroids:
-            if block.collides_with(player) == True:
+            if block.collides_with(player):
                 log_event("player_hit")
                 print("Game over!")
                 sys.exit()
+            for shot in shots:
+                if block.collides_with(shot):
+                    log_event("asteroid_shot")
+                    shot.kill()
+                    block.split()
         pygame.display.flip()
         delta_time = clock.tick(fps)
         dt = delta_time / 1000
